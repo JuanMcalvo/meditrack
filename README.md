@@ -12,8 +12,9 @@ Aplicación móvil para el seguimiento de prácticas médicas de pacientes, desa
 
 ## Screenshots
 
-> *Agregar screenshots aquí*
-
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
 ## Tecnologías
 
 - **React Native** 0.76.9
