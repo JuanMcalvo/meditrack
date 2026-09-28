@@ -13,7 +13,7 @@ function ScreenWrapper({ children, title, withScroll = false }: ScreenWrapperPro
   const Container = withScroll ? ScrollView : View;
 
   return (
-    <SafeAreaView style={sharedStyles.screen} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={sharedStyles.screen} edges={['top', 'bottom', 'left', 'right']}>
       <Container style={sharedStyles.content}>
         {title && <Text style={sharedStyles.title}>{title}</Text>}
         {children}

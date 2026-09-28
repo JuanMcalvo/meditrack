@@ -18,7 +18,7 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <PaperProvider theme={theme}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <TabNavigator />
       </PaperProvider>
     </SafeAreaProvider>

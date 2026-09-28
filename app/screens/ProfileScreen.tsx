@@ -16,14 +16,17 @@ function ProfileScreen() {
       <Card style={sharedStyles.card}>
         <Card.Content>
           <Text style={styles.sectionTitle}>Datos del Paciente</Text>
+
           <View style={styles.infoRow}>
             <Text style={styles.label}>Nombre:</Text>
             <Text style={styles.value}>Juan Pérez</Text>
           </View>
+
           <View style={styles.infoRow}>
             <Text style={styles.label}>DNI:</Text>
             <Text style={styles.value}>12345678</Text>
           </View>
+
           <View style={styles.infoRow}>
             <Text style={styles.label}>Obra Social:</Text>
             <Text style={styles.value}>OSDE</Text>
@@ -34,19 +37,23 @@ function ProfileScreen() {
       <Card style={sharedStyles.card}>
         <Card.Content>
           <Text style={styles.sectionTitle}>Resumen de Prácticas</Text>
+
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
               <Text style={styles.statNumber}>3</Text>
               <Text style={styles.statLabel}>Total</Text>
             </View>
+
             <View style={styles.statItem}>
               <Text style={[styles.statNumber, { color: COLORS.secondary }]}>1</Text>
               <Text style={styles.statLabel}>Completadas</Text>
             </View>
+
             <View style={styles.statItem}>
               <Text style={[styles.statNumber, { color: '#FFA000' }]}>1</Text>
               <Text style={styles.statLabel}>Pendientes</Text>
             </View>
+
             <View style={styles.statItem}>
               <Text style={[styles.statNumber, { color: COLORS.primary }]}>1</Text>
               <Text style={styles.statLabel}>En Progreso</Text>

@@ -22,6 +22,7 @@ const sharedStyles = StyleSheet.create({
   content: {
     flex: 1,
     padding: SPACING,
+    overflow: 'visible',
   },
   title: {
     fontSize: 28,
@@ -40,6 +41,8 @@ const sharedStyles = StyleSheet.create({
     margin: SPACING,
     right: 0,
     bottom: 0,
+    zIndex: 10,
+    elevation: 6,
     backgroundColor: COLORS.primary,
   },
   input: {

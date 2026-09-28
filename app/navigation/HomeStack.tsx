@@ -1,5 +1,6 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
+import BuscarPacienteScreen from '../screens/BuscarPacienteScreen';
 import HomeScreen from '../screens/HomeScreen';
 import AgregarPracticaScreen from '../screens/AgregarPracticaScreen';
 import DetailsScreen from '../screens/DetailsScreen';
@@ -18,6 +19,7 @@ function HomeStack() {
         },
       }}
     >
+      <Stack.Screen name="BuscarPaciente" component={BuscarPacienteScreen} />
       <Stack.Screen name="Home" component={HomeScreen} />
       <Stack.Screen name="AgregarPractica" component={AgregarPracticaScreen} />
       <Stack.Screen name="Details" component={DetailsScreen} />

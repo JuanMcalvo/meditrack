@@ -1,29 +1,62 @@
 import React, { useState } from 'react';
 import { StyleSheet } from 'react-native';
-import { TextInput, Button, SegmentedButtons } from 'react-native-paper';
-import { AgregarPracticaScreenProps, PracticaMedica } from '../types/navigation';
+import { TextInput, Button, SegmentedButtons, Text } from 'react-native-paper';
+import {
+  AgregarPracticaScreenProps,
+  NuevaPractica,
+  PracticaMedica,
+} from '../types/navigation';
 import sharedStyles, { COLORS, SPACING } from '../styles/sharedStyles';
 import ScreenWrapper from '../components/ScreenWrapper';
+import { PRACTICAS_URL } from '../constants/api';
 
-function AgregarPracticaScreen({ navigation }: AgregarPracticaScreenProps) {
+function AgregarPracticaScreen({
+  navigation,
+  route,
+}: AgregarPracticaScreenProps) {
+  const { pacienteId } = route.params;
   const [medico, setMedico] = useState('');
   const [especialidad, setEspecialidad] = useState('');
   const [diagnostico, setDiagnostico] = useState('');
   const [estado, setEstado] = useState<PracticaMedica['estado']>('pendiente');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleGuardar = () => {
-    const nuevaPractica: PracticaMedica = {
-      id: Date.now(),
+  const handleGuardar = async () => {
+    const nuevaPractica: NuevaPractica = {
+      pacienteId,
       fecha: new Date().toISOString().split('T')[0],
-      medico,
-      especialidad,
-      diagnostico,
+      medico: medico.trim(),
+      especialidad: especialidad.trim(),
+      diagnostico: diagnostico.trim(),
       estado,
     };
 
-    // En una app real, aquí se guardarían los datos
-    console.log('Nueva práctica:', nuevaPractica);
-    navigation.goBack();
+    try {
+      setSaving(true);
+      setError(null);
+
+      const response = await fetch(PRACTICAS_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(nuevaPractica),
+      });
+
+      if (!response.ok) {
+        throw new Error('Error al guardar la práctica');
+      }
+
+      navigation.goBack();
+    } catch (error) {
+      const mensaje =
+        error instanceof Error ? error.message : 'Error desconocido';
+
+      setError(mensaje);
+    } finally {
+      setSaving(false);
+    }
   };
 
   const isFormValid = medico.trim() && especialidad.trim() && diagnostico.trim();
@@ -68,10 +101,13 @@ function AgregarPracticaScreen({ navigation }: AgregarPracticaScreenProps) {
         style={styles.segmented}
       />
 
+      {error && <Text style={styles.errorText}>{error}</Text>}
+
       <Button
         mode="contained"
         onPress={handleGuardar}
-        disabled={!isFormValid}
+        disabled={!isFormValid || saving}
+        loading={saving}
         buttonColor={COLORS.primary}
         style={sharedStyles.button}
       >
@@ -81,6 +117,7 @@ function AgregarPracticaScreen({ navigation }: AgregarPracticaScreenProps) {
       <Button
         mode="outlined"
         onPress={() => navigation.goBack()}
+        disabled={saving}
         textColor={COLORS.primary}
         style={sharedStyles.button}
       >
@@ -93,6 +130,11 @@ function AgregarPracticaScreen({ navigation }: AgregarPracticaScreenProps) {
 const styles = StyleSheet.create({
   segmented: {
     marginBottom: SPACING,
+  },
+  errorText: {
+    color: COLORS.error,
+    textAlign: 'center',
+    marginBottom: SPACING / 2,
   },
 });
 

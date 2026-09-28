@@ -1,0 +1,255 @@
+{
+  "pacientes": [
+    {
+      "id": 1,
+      "dni": "30111222",
+      "nombre": "Juan Pérez",
+      "obraSocial": "OSDE"
+    },
+    {
+      "id": 2,
+      "dni": "32222333",
+      "nombre": "María González",
+      "obraSocial": "Swiss Medical"
+    },
+    {
+      "id": 3,
+      "dni": "34333444",
+      "nombre": "Carlos Rodríguez",
+      "obraSocial": "Galeno"
+    },
+    {
+      "id": 4,
+      "dni": "35444555",
+      "nombre": "Lucía Fernández",
+      "obraSocial": "Medifé"
+    },
+    {
+      "id": 5,
+      "dni": "36555666",
+      "nombre": "Martín López",
+      "obraSocial": "Accord Salud"
+    },
+    {
+      "id": 6,
+      "dni": "37666777",
+      "nombre": "Sofía Martínez",
+      "obraSocial": "Sancor Salud"
+    },
+    {
+      "id": 7,
+      "dni": "38777888",
+      "nombre": "Diego Sánchez",
+      "obraSocial": "Hospital Italiano"
+    },
+    {
+      "id": 8,
+      "dni": "39888999",
+      "nombre": "Valentina Romero",
+      "obraSocial": "Omint"
+    },
+    {
+      "id": 9,
+      "dni": "40999000",
+      "nombre": "Nicolás Torres",
+      "obraSocial": "Luis Pasteur"
+    },
+    {
+      "id": 10,
+      "dni": "42100111",
+      "nombre": "Camila Díaz",
+      "obraSocial": "Unión Personal"
+    }
+  ],
+  "practicas": [
+    {
+      "id": 1,
+      "pacienteId": 1,
+      "fecha": "2026-09-01",
+      "medico": "Dr. García",
+      "especialidad": "Cardiología",
+      "diagnostico": "Electrocardiograma de rutina",
+      "estado": "completada"
+    },
+    {
+      "id": 2,
+      "pacienteId": 1,
+      "fecha": "2026-09-20",
+      "medico": "Dra. López",
+      "especialidad": "Análisis Clínicos",
+      "diagnostico": "Análisis de sangre completo",
+      "estado": "pendiente"
+    },
+    {
+      "id": 3,
+      "pacienteId": 2,
+      "fecha": "2026-08-15",
+      "medico": "Dr. Martínez",
+      "especialidad": "Radiología",
+      "diagnostico": "Radiografía de tórax",
+      "estado": "completada"
+    },
+    {
+      "id": 4,
+      "pacienteId": 2,
+      "fecha": "2026-09-22",
+      "medico": "Dra. Fernández",
+      "especialidad": "Traumatología",
+      "diagnostico": "Control de rodilla",
+      "estado": "en_progreso"
+    },
+    {
+      "id": 5,
+      "pacienteId": 3,
+      "fecha": "2026-07-10",
+      "medico": "Dr. Ramírez",
+      "especialidad": "Oftalmología",
+      "diagnostico": "Control de agudeza visual",
+      "estado": "completada"
+    },
+    {
+      "id": 6,
+      "pacienteId": 3,
+      "fecha": "2026-09-28",
+      "medico": "Dra. Gómez",
+      "especialidad": "Dermatología",
+      "diagnostico": "Control de lunares",
+      "estado": "pendiente"
+    },
+    {
+      "id": 7,
+      "pacienteId": 4,
+      "fecha": "2026-08-03",
+      "medico": "Dr. Álvarez",
+      "especialidad": "Neurología",
+      "diagnostico": "Evaluación por migrañas",
+      "estado": "completada"
+    },
+    {
+      "id": 8,
+      "pacienteId": 4,
+      "fecha": "2026-09-18",
+      "medico": "Dra. Suárez",
+      "especialidad": "Kinesiología",
+      "diagnostico": "Rehabilitación cervical",
+      "estado": "en_progreso"
+    },
+    {
+      "id": 9,
+      "pacienteId": 5,
+      "fecha": "2026-06-25",
+      "medico": "Dr. Castro",
+      "especialidad": "Gastroenterología",
+      "diagnostico": "Ecografía abdominal",
+      "estado": "completada"
+    },
+    {
+      "id": 10,
+      "pacienteId": 5,
+      "fecha": "2026-10-02",
+      "medico": "Dra. Molina",
+      "especialidad": "Nutrición",
+      "diagnostico": "Evaluación nutricional",
+      "estado": "pendiente"
+    },
+    {
+      "id": 11,
+      "pacienteId": 6,
+      "fecha": "2026-08-30",
+      "medico": "Dr. Herrera",
+      "especialidad": "Neumonología",
+      "diagnostico": "Espirometría",
+      "estado": "completada"
+    },
+    {
+      "id": 12,
+      "pacienteId": 6,
+      "fecha": "2026-09-26",
+      "medico": "Dra. Ruiz",
+      "especialidad": "Alergología",
+      "diagnostico": "Prueba de alergia",
+      "estado": "en_progreso"
+    },
+    {
+      "id": 13,
+      "pacienteId": 7,
+      "fecha": "2026-08-10",
+      "medico": "Dr. Torres",
+      "especialidad": "Endocrinología",
+      "diagnostico": "Control hormonal",
+      "estado": "completada"
+    },
+    {
+      "id": 14,
+      "pacienteId": 7,
+      "fecha": "2026-09-24",
+      "medico": "Dra. Vargas",
+      "especialidad": "Cardiología",
+      "diagnostico": "Electrocardiograma de rutina",
+      "estado": "pendiente"
+    },
+    {
+      "id": 15,
+      "pacienteId": 8,
+      "fecha": "2026-08-11",
+      "medico": "Dr. Méndez",
+      "especialidad": "Otorrinolaringología",
+      "diagnostico": "Audiometría",
+      "estado": "completada"
+    },
+    {
+      "id": 16,
+      "pacienteId": 8,
+      "fecha": "2026-09-29",
+      "medico": "Dra. Silva",
+      "especialidad": "Fonoaudiología",
+      "diagnostico": "Evaluación auditiva",
+      "estado": "en_progreso"
+    },
+    {
+      "id": 17,
+      "pacienteId": 9,
+      "fecha": "2026-07-28",
+      "medico": "Dr. Acosta",
+      "especialidad": "Hematología",
+      "diagnostico": "Hemograma completo",
+      "estado": "completada"
+    },
+    {
+      "id": 18,
+      "pacienteId": 9,
+      "fecha": "2026-10-08",
+      "medico": "Dra. Navarro",
+      "especialidad": "Reumatología",
+      "diagnostico": "Evaluación articular",
+      "estado": "pendiente"
+    },
+    {
+      "id": 19,
+      "pacienteId": 10,
+      "fecha": "2026-08-21",
+      "medico": "Dr. Peralta",
+      "especialidad": "Ginecología",
+      "diagnostico": "Control ginecológico",
+      "estado": "completada"
+    },
+    {
+      "id": 20,
+      "pacienteId": 10,
+      "fecha": "2026-09-30",
+      "medico": "Dra. Ortiz",
+      "especialidad": "Ecografía",
+      "diagnostico": "Ecografía abdominal",
+      "estado": "en_progreso"
+    },
+    {
+      "pacienteId": 5,
+      "fecha": "2026-09-28",
+      "medico": "garcia",
+      "especialidad": "cardiologo",
+      "diagnostico": "electrograma",
+      "estado": "en_progreso",
+      "id": 21
+    }
+  ]
+}
