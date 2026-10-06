@@ -6,7 +6,8 @@ import {
   NuevaPractica,
   PracticaMedica,
 } from '../types/navigation';
-import sharedStyles, { COLORS, SPACING } from '../styles/sharedStyles';
+import { useTheme } from '../context/ThemeContext';
+import sharedStyles, { SPACING } from '../styles/sharedStyles';
 import ScreenWrapper from '../components/ScreenWrapper';
 import { PRACTICAS_URL } from '../constants/api';
 
@@ -14,6 +15,7 @@ function AgregarPracticaScreen({
   navigation,
   route,
 }: AgregarPracticaScreenProps) {
+  const { colors } = useTheme();
   const { pacienteId } = route.params;
   const [medico, setMedico] = useState('');
   const [especialidad, setEspecialidad] = useState('');
@@ -101,14 +103,13 @@ function AgregarPracticaScreen({
         style={styles.segmented}
       />
 
-      {error && <Text style={styles.errorText}>{error}</Text>}
+      {error && <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text>}
 
       <Button
         mode="contained"
         onPress={handleGuardar}
         disabled={!isFormValid || saving}
         loading={saving}
-        buttonColor={COLORS.primary}
         style={sharedStyles.button}
       >
         Guardar Práctica
@@ -118,7 +119,6 @@ function AgregarPracticaScreen({
         mode="outlined"
         onPress={() => navigation.goBack()}
         disabled={saving}
-        textColor={COLORS.primary}
         style={sharedStyles.button}
       >
         Cancelar
@@ -132,7 +132,6 @@ const styles = StyleSheet.create({
     marginBottom: SPACING,
   },
   errorText: {
-    color: COLORS.error,
     textAlign: 'center',
     marginBottom: SPACING / 2,
   },

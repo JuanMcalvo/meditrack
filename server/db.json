@@ -2,7 +2,7 @@
   "pacientes": [
     {
       "id": 1,
-      "dni": "30111222",
+      "dni": "35591534",
       "nombre": "Juan Pérez",
       "obraSocial": "OSDE"
     },
@@ -100,7 +100,8 @@
     },
     {
       "id": 5,
-      "pacienteId": 3,
+      "pacienteId"
+: 3,
       "fecha": "2026-07-10",
       "medico": "Dr. Ramírez",
       "especialidad": "Oftalmología",

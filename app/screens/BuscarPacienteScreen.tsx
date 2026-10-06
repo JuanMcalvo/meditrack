@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button, Text, TextInput } from 'react-native-paper';
 import ScreenWrapper from '../components/ScreenWrapper';
-import sharedStyles, { COLORS, SPACING } from '../styles/sharedStyles';
+import { useTheme } from '../context/ThemeContext';
+import sharedStyles, { SPACING } from '../styles/sharedStyles';
 import { BuscarPacienteScreenProps } from '../types/navigation';
 import useBuscarPaciente from '../hooks/useBuscarPaciente';
 
 function BuscarPacienteScreen({ navigation }: BuscarPacienteScreenProps) {
+  const { theme, colors, toggleTheme } = useTheme();
   const [dni, setDni] = useState('');
   const [noEncontrado, setNoEncontrado] = useState(false);
   const { buscarPaciente, loading, error } = useBuscarPaciente();
@@ -30,8 +32,15 @@ function BuscarPacienteScreen({ navigation }: BuscarPacienteScreenProps) {
 
   return (
     <ScreenWrapper title="MediTrack">
+      <View style={styles.themeRow}>
+        <Button compact onPress={toggleTheme}>
+          {theme === 'light' ? '🌙' : '☀️'}
+        </Button>
+      </View>
       <View style={styles.container}>
-        <Text style={styles.welcomeText}>Ingrese el DNI del paciente</Text>
+        <Text style={[styles.welcomeText, { color: colors.text }]}>
+          Ingrese el DNI del paciente
+        </Text>
         <TextInput
           label="Número de DNI"
           value={dni}
@@ -41,16 +50,21 @@ function BuscarPacienteScreen({ navigation }: BuscarPacienteScreenProps) {
           style={sharedStyles.input}
         />
 
-        {error && <Text style={styles.errorText}>No se pudo conectar: {error}</Text>}
+        {error && (
+          <Text style={[styles.errorText, { color: colors.error }]}>
+            No se pudo conectar: {error}
+          </Text>
+        )}
         {noEncontrado && !error && (
-          <Text style={styles.errorText}>Paciente no encontrado</Text>
+          <Text style={[styles.errorText, { color: colors.error }]}>
+            Paciente no encontrado
+          </Text>
         )}
 
         <Button
           mode="contained"
           onPress={handleBuscar}
           disabled={!dni.trim() || loading}
-          buttonColor={COLORS.primary}
           loading={loading}
         >
           Buscar Prácticas
@@ -61,6 +75,9 @@ function BuscarPacienteScreen({ navigation }: BuscarPacienteScreenProps) {
 }
 
 const styles = StyleSheet.create({
+  themeRow: {
+    alignItems: 'flex-end',
+  },
   container: {
     flex: 1,
     justifyContent: 'center',
@@ -71,10 +88,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
     marginBottom: SPACING * 2,
-    color: COLORS.text,
   },
   errorText: {
-    color: COLORS.error,
     marginBottom: SPACING,
     textAlign: 'center',
   },

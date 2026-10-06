@@ -7,9 +7,11 @@ import sharedStyles from '../styles/sharedStyles';
 import ScreenWrapper from '../components/ScreenWrapper';
 import PacienteDniCard from '../components/PacienteDniCard';
 import PracticaCard from '../components/PracticaCard';
+import { useTheme } from '../context/ThemeContext';
 import usePracticas from '../hooks/usePracticas';
 
 function HomeScreen({ navigation, route }: HomeScreenProps) {
+  const { colors } = useTheme();
   const { paciente } = route.params;
   const { practicas, loading, error, getPracticas } = usePracticas(paciente.id);
 
@@ -23,7 +25,7 @@ function HomeScreen({ navigation, route }: HomeScreenProps) {
     if (loading && practicas.length === 0) {
       return (
         <View style={styles.centered}>
-          <ActivityIndicator size="large" />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       );
     }
@@ -31,7 +33,7 @@ function HomeScreen({ navigation, route }: HomeScreenProps) {
     if (error) {
       return (
         <View style={styles.centered}>
-          <Text style={styles.errorText}>{error}</Text>
+          <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text>
           <Button mode="outlined" onPress={getPracticas}>
             Reintentar
           </Button>
@@ -49,7 +51,9 @@ function HomeScreen({ navigation, route }: HomeScreenProps) {
         refreshing={loading}
         onRefresh={getPracticas}
         ListEmptyComponent={
-          <Text style={styles.emptyText}>No hay prácticas registradas</Text>
+          <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
+            No hay prácticas registradas
+          </Text>
         }
       />
     );
@@ -63,13 +67,13 @@ function HomeScreen({ navigation, route }: HomeScreenProps) {
       </View>
       <FAB
         icon="plus"
-        style={sharedStyles.fab}
+        style={[sharedStyles.fab, { backgroundColor: colors.primary }]}
         onPress={() =>
           navigation.navigate('AgregarPractica', {
             pacienteId: paciente.id,
           })
         }
-        color="white"
+        color={colors.onPrimary}
       />
     </ScreenWrapper>
   );

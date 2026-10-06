@@ -5,17 +5,19 @@ import HomeScreen from '../screens/HomeScreen';
 import AgregarPracticaScreen from '../screens/AgregarPracticaScreen';
 import DetailsScreen from '../screens/DetailsScreen';
 import { HomeStackParamList } from '../types/navigation';
-import { COLORS } from '../styles/sharedStyles';
+import { useTheme } from '../context/ThemeContext';
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 
 function HomeStack() {
+  const { colors } = useTheme();
+
   return (
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
         contentStyle: {
-          backgroundColor: COLORS.background,
+          backgroundColor: colors.background,
         },
       }}
     >

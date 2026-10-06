@@ -1,66 +1,77 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Card, Text, Avatar } from 'react-native-paper';
-import sharedStyles, { COLORS, SPACING } from '../styles/sharedStyles';
+import { Button, Card, Text, Avatar } from 'react-native-paper';
+import { useTheme } from '../context/ThemeContext';
+import sharedStyles, { SPACING } from '../styles/sharedStyles';
 import ScreenWrapper from '../components/ScreenWrapper';
 
 function ProfileScreen() {
+  const { theme, colors, toggleTheme } = useTheme();
+
   return (
     <ScreenWrapper title="Mi Perfil">
       <View style={styles.header}>
-        <Avatar.Icon size={80} icon="account" style={styles.avatar} />
-        <Text variant="headlineSmall" style={styles.name}>Juan Pérez</Text>
-        <Text variant="bodyMedium" style={styles.dni}>DNI: 12345678</Text>
+        <Avatar.Icon size={80} icon="account" style={{ backgroundColor: colors.primary }} />
+        <Text variant="headlineSmall" style={[styles.name, { color: colors.text }]}>
+          Juan Pérez
+        </Text>
+        <Text variant="bodyMedium" style={[styles.dni, { color: colors.textSecondary }]}>
+          DNI: 12345678
+        </Text>
       </View>
 
-      <Card style={sharedStyles.card}>
+      <Card style={[sharedStyles.card, { backgroundColor: colors.card }]}>
         <Card.Content>
-          <Text style={styles.sectionTitle}>Datos del Paciente</Text>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Datos del Paciente</Text>
 
           <View style={styles.infoRow}>
-            <Text style={styles.label}>Nombre:</Text>
-            <Text style={styles.value}>Juan Pérez</Text>
+            <Text style={[styles.label, { color: colors.text }]}>Nombre:</Text>
+            <Text style={[styles.value, { color: colors.textSecondary }]}>Juan Pérez</Text>
           </View>
 
           <View style={styles.infoRow}>
-            <Text style={styles.label}>DNI:</Text>
-            <Text style={styles.value}>12345678</Text>
+            <Text style={[styles.label, { color: colors.text }]}>DNI:</Text>
+            <Text style={[styles.value, { color: colors.textSecondary }]}>12345678</Text>
           </View>
 
           <View style={styles.infoRow}>
-            <Text style={styles.label}>Obra Social:</Text>
-            <Text style={styles.value}>OSDE</Text>
+            <Text style={[styles.label, { color: colors.text }]}>Obra Social:</Text>
+            <Text style={[styles.value, { color: colors.textSecondary }]}>OSDE</Text>
           </View>
         </Card.Content>
       </Card>
 
-      <Card style={sharedStyles.card}>
+      <Card style={[sharedStyles.card, { backgroundColor: colors.card }]}>
         <Card.Content>
-          <Text style={styles.sectionTitle}>Resumen de Prácticas</Text>
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Resumen de Prácticas</Text>
 
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
-              <Text style={styles.statNumber}>3</Text>
-              <Text style={styles.statLabel}>Total</Text>
+              <Text style={[styles.statNumber, { color: colors.text }]}>3</Text>
+              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Total</Text>
             </View>
 
             <View style={styles.statItem}>
-              <Text style={[styles.statNumber, { color: COLORS.secondary }]}>1</Text>
-              <Text style={styles.statLabel}>Completadas</Text>
+              <Text style={[styles.statNumber, { color: colors.success }]}>1</Text>
+              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Completadas</Text>
             </View>
 
             <View style={styles.statItem}>
-              <Text style={[styles.statNumber, { color: '#FFA000' }]}>1</Text>
-              <Text style={styles.statLabel}>Pendientes</Text>
+              <Text style={[styles.statNumber, { color: colors.secondary }]}>1</Text>
+              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Pendientes</Text>
             </View>
 
             <View style={styles.statItem}>
-              <Text style={[styles.statNumber, { color: COLORS.primary }]}>1</Text>
-              <Text style={styles.statLabel}>En Progreso</Text>
+              <Text style={[styles.statNumber, { color: colors.primary }]}>1</Text>
+              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>En Progreso</Text>
             </View>
           </View>
         </Card.Content>
       </Card>
+
+      <Button mode="contained" onPress={toggleTheme} style={sharedStyles.button}>
+        {theme === 'light' ? '🌙 Modo oscuro' : '☀️ Modo claro'}
+      </Button>
     </ScreenWrapper>
   );
 }
@@ -70,23 +81,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: SPACING * 2,
   },
-  avatar: {
-    backgroundColor: COLORS.primary,
-  },
   name: {
     marginTop: 12,
     fontWeight: 'bold',
-    color: COLORS.text,
   },
   dni: {
-    color: COLORS.textSecondary,
     marginTop: 4,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: SPACING,
-    color: COLORS.text,
   },
   infoRow: {
     flexDirection: 'row',
@@ -94,12 +99,10 @@ const styles = StyleSheet.create({
   },
   label: {
     fontWeight: 'bold',
-    color: COLORS.text,
     width: 100,
   },
   value: {
     flex: 1,
-    color: COLORS.textSecondary,
   },
   statsRow: {
     flexDirection: 'row',
@@ -111,11 +114,9 @@ const styles = StyleSheet.create({
   statNumber: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
   },
   statLabel: {
     fontSize: 12,
-    color: COLORS.textSecondary,
     marginTop: 4,
   },
 });

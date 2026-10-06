@@ -1,26 +1,28 @@
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { PaperProvider, MD3LightTheme } from 'react-native-paper';
+import { PaperProvider } from 'react-native-paper';
 import { StatusBar } from 'expo-status-bar';
-import { COLORS } from './styles/sharedStyles';
+import { getPaperTheme } from './constants/theme';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import TabNavigator from './navigation/TabNavigator';
 
-const theme = {
-  ...MD3LightTheme,
-  colors: {
-    ...MD3LightTheme.colors,
-    primary: COLORS.primary,
-    secondary: COLORS.secondary,
-  },
-};
+function RootLayoutNav() {
+  const { theme, colors } = useTheme();
+
+  return (
+    <PaperProvider theme={getPaperTheme(theme, colors)}>
+      <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+      <TabNavigator />
+    </PaperProvider>
+  );
+}
 
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
-      <PaperProvider theme={theme}>
-        <StatusBar style="dark" />
-        <TabNavigator />
-      </PaperProvider>
+      <ThemeProvider>
+        <RootLayoutNav />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }

@@ -4,16 +4,19 @@ import { Ionicons } from '@expo/vector-icons';
 import HomeStack from './HomeStack';
 import ProfileScreen from '../screens/ProfileScreen';
 import { TabParamList } from '../types/navigation';
-import { COLORS } from '../styles/sharedStyles';
+import { useTheme } from '../context/ThemeContext';
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
 function TabNavigator() {
+  const { colors } = useTheme();
+
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: 'gray',
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textDisabled,
+        tabBarStyle: { backgroundColor: colors.surface },
         headerShown: false,
       }}
     >
