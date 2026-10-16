@@ -31,11 +31,19 @@ export type Paciente = {
   obraSocial: string;
 };
 
+export type Receta = {
+  id: number;
+  nombre_comercial: string;
+  monodroga: string;
+  cantidad: number;
+  dosis: number;
+  frecuencia: number;
+};
 
 export type BuscarPacienteScreenProps = NativeStackScreenProps<HomeStackParamList, 'BuscarPaciente'>;
 export type HomeScreenProps = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 export type AgregarPracticaScreenProps = NativeStackScreenProps<HomeStackParamList, 'AgregarPractica'>;
 export type DetailsScreenProps = NativeStackScreenProps<HomeStackParamList, 'Details'>;
 export type NuevaPractica = Omit<PracticaMedica, 'id'>;
-
+export type NuevaReceta = Omit<Receta, 'id'>;
 export type TabScreenProps<T extends keyof TabParamList> = BottomTabScreenProps<TabParamList, T>;

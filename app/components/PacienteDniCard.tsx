@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Button, Card, Text } from 'react-native-paper';
@@ -11,7 +11,7 @@ type HomeRoute = RouteProp<HomeStackParamList, 'Home'>;
 type HomeNavigation = NativeStackNavigationProp<HomeStackParamList, 'Home'>;
 
 function PacienteDniCard() {
-  const { colors } = useTheme();
+  const { theme, colors, toggleTheme } = useTheme();
   const route = useRoute<HomeRoute>();
   const navigation = useNavigation<HomeNavigation>();
   const { paciente } = route.params;
@@ -19,9 +19,19 @@ function PacienteDniCard() {
   return (
     <Card style={[styles.card, { backgroundColor: colors.primary }]}>
       <Card.Content>
-        <Text variant="titleMedium" style={[styles.label, { color: colors.onPrimary }]}>
-          Paciente DNI:
-        </Text>
+        <View style={styles.header}>
+          <Text variant="titleMedium" style={[styles.label, { color: colors.onPrimary }]}>
+            Paciente DNI:
+          </Text>
+          <Button
+            mode="text"
+            textColor={colors.onPrimary}
+            compact
+            onPress={toggleTheme}
+          >
+            {theme === 'light' ? '🌙' : '☀️'}
+          </Button>
+        </View>
         <Text variant="headlineSmall" style={[styles.value, { color: colors.onPrimary }]}>
           {paciente.dni}
         </Text>
@@ -44,6 +54,11 @@ function PacienteDniCard() {
 const styles = StyleSheet.create({
   card: {
     marginBottom: SPACING,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   label: {
     opacity: 0.8,
