@@ -9,6 +9,7 @@ export interface PracticaMedica {
   diagnostico: string;
   estado: 'pendiente' | 'completada' | 'en_progreso';
   pacienteId: number;
+  foto?: string;
 }
 
 export type HomeStackParamList = {

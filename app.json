@@ -15,14 +15,18 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.meditrack.app"
+      "bundleIdentifier": "com.meditrack.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "MediTrack necesita la cámara para adjuntar documentación a la práctica."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#0D47A1"
       },
-      "package": "com.meditrack.app"
+      "package": "com.meditrack.app",
+      "permissions": ["CAMERA"]
     },
     "web": {
       "bundler": "metro",
@@ -30,7 +34,14 @@
     },
     "plugins": [
       "expo-router",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "MediTrack necesita la cámara para adjuntar documentación a la práctica.",
+          "recordAudioAndroid": false
+        }
+      ]
     ]
   }
 }

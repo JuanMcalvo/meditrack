@@ -100,8 +100,7 @@
     },
     {
       "id": 5,
-      "pacienteId"
-: 3,
+      "pacienteId": 3,
       "fecha": "2026-07-10",
       "medico": "Dr. Ramírez",
       "especialidad": "Oftalmología",
@@ -251,6 +250,25 @@
       "diagnostico": "electrograma",
       "estado": "en_progreso",
       "id": 21
+    },
+    {
+      "pacienteId": 1,
+      "fecha": "2026-10-11",
+      "medico": "garcia",
+      "especialidad": "cardiologo",
+      "diagnostico": "epoc",
+      "estado": "pendiente",
+      "id": 22
+    },
+    {
+      "pacienteId": 1,
+      "fecha": "2026-10-16",
+      "medico": "Garcia",
+      "especialidad": "cardiologia",
+      "diagnostico": "electro",
+      "estado": "pendiente",
+      "foto": "file:///data/user/0/host.exp.exponent/cache/ExperienceData/%2540anonymous%252Fmeditrack-8f3342b6-8ca8-45a7-bce9-01af94310561/Camera/53853432-11e2-417a-bd8b-284accb33275.jpg",
+      "id": 23
     }
   ]
 }

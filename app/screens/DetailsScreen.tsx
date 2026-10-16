@@ -1,10 +1,10 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { Card, Text, Button, Badge } from 'react-native-paper';
 import { DetailsScreenProps } from '../types/navigation';
 import { Colors } from '../constants/theme';
 import { useTheme } from '../context/ThemeContext';
-import sharedStyles, { SPACING } from '../styles/sharedStyles';
+import sharedStyles, { RADIUS, SPACING } from '../styles/sharedStyles';
 import ScreenWrapper from '../components/ScreenWrapper';
 
 function getEstadoColor(estado: string, colors: Colors) {
@@ -38,7 +38,7 @@ function DetailsScreen({ route, navigation }: DetailsScreenProps) {
   const { practica } = route.params || {};
 
   return (
-    <ScreenWrapper title="Detalle de Práctica">
+    <ScreenWrapper title="Detalle de Práctica" withScroll>
       {practica ? (
         <>
           <Card style={[sharedStyles.card, { backgroundColor: colors.card }]}>
@@ -77,6 +77,13 @@ function DetailsScreen({ route, navigation }: DetailsScreenProps) {
                   {practica.diagnostico}
                 </Text>
               </View>
+
+              {practica.foto ? (
+                <View style={styles.fotoBlock}>
+                  <Text style={[styles.label, { color: colors.text }]}>Documentación</Text>
+                  <Image source={{ uri: practica.foto }} style={styles.foto} />
+                </View>
+              ) : null}
             </Card.Content>
           </Card>
 
@@ -119,6 +126,15 @@ const styles = StyleSheet.create({
   },
   value: {
     flex: 1,
+  },
+  fotoBlock: {
+    marginTop: 8,
+  },
+  foto: {
+    width: '100%',
+    height: 220,
+    borderRadius: RADIUS,
+    marginTop: 8,
   },
 });
 
