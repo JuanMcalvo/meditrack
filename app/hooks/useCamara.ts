@@ -1,9 +1,20 @@
-import { useCallback, useRef, useState } from 'react';
-import { Alert, Linking } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Alert, AppState, Linking } from 'react-native';
 import { CameraType, CameraView, useCameraPermissions } from 'expo-camera';
+import * as FileSystem from 'expo-file-system';
 
 const useCamara = () => {
-  const [permission, requestPermission] = useCameraPermissions();
+  const [permission, requestPermission, getPermission] = useCameraPermissions();
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextState) => {
+      if (nextState === 'active') {
+        getPermission();
+      }
+    });
+
+    return () => subscription.remove();
+  }, [getPermission]);
   const cameraRef = useRef<CameraView>(null);
   const [fotoUri, setFotoUri] = useState<string | null>(null);
   const [facing, setFacing] = useState<CameraType>('back');
@@ -34,7 +45,11 @@ const useCamara = () => {
       const result = await cameraRef.current.takePictureAsync({ quality: 0.8 });
 
       if (result?.uri) {
-        setFotoUri(result.uri);
+        const carpeta = `${FileSystem.documentDirectory}fotos`;
+        await FileSystem.makeDirectoryAsync(carpeta, { intermediates: true });
+        const destino = `${carpeta}/practica-${Date.now()}.jpg`;
+        await FileSystem.copyAsync({ from: result.uri, to: destino });
+        setFotoUri(destino);
         setCamaraAbierta(false);
       }
     } catch {

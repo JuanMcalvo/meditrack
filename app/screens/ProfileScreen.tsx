@@ -1,76 +1,79 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Button, Card, Text, Avatar } from 'react-native-paper';
+import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import { CommonActions, useNavigation } from '@react-navigation/native';
+import { Avatar, Button, Card, Text } from 'react-native-paper';
+import ScreenWrapper from '../components/ScreenWrapper';
+import { usePaciente } from '../context/PacienteContext';
+import { useSecretario } from '../context/SecretarioContext';
 import { useTheme } from '../context/ThemeContext';
 import sharedStyles, { SPACING } from '../styles/sharedStyles';
-import ScreenWrapper from '../components/ScreenWrapper';
+import { TabParamList } from '../types/navigation';
 
 function ProfileScreen() {
   const { theme, colors, toggleTheme } = useTheme();
+  const { nombre, setNombre } = useSecretario();
+  const { setPaciente } = usePaciente();
+  const navigation = useNavigation<BottomTabNavigationProp<TabParamList>>();
+
+  const cerrarSesion = () => {
+    setNombre('');
+    setPaciente(null);
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [
+          {
+            name: 'HomeTab',
+            state: {
+              index: 0,
+              routes: [{ name: 'Secretario' }],
+            },
+          },
+          { name: 'ProfileTab' },
+        ],
+      })
+    );
+  };
 
   return (
-    <ScreenWrapper title="Mi Perfil">
+    <ScreenWrapper title="Perfil">
       <View style={styles.header}>
-        <Avatar.Icon size={80} icon="account" style={{ backgroundColor: colors.primary }} />
+        <Avatar.Icon size={80} icon="account-tie" style={{ backgroundColor: colors.primary }} />
         <Text variant="headlineSmall" style={[styles.name, { color: colors.text }]}>
-          Juan Pérez
+          {nombre || 'Secretario'}
         </Text>
-        <Text variant="bodyMedium" style={[styles.dni, { color: colors.textSecondary }]}>
-          DNI: 12345678
+        <Text variant="bodyMedium" style={[styles.role, { color: colors.textSecondary }]}>
+          Secretario
         </Text>
       </View>
 
       <Card style={[sharedStyles.card, { backgroundColor: colors.card }]}>
         <Card.Content>
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>Datos del Paciente</Text>
-
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>Sesión</Text>
           <View style={styles.infoRow}>
-            <Text style={[styles.label, { color: colors.text }]}>Nombre:</Text>
-            <Text style={[styles.value, { color: colors.textSecondary }]}>Juan Pérez</Text>
+            <Text style={[styles.label, { color: colors.text }]}>Nombre</Text>
+            <Text style={[styles.value, { color: colors.textSecondary }]}>{nombre || 'Sin nombre'}</Text>
           </View>
-
           <View style={styles.infoRow}>
-            <Text style={[styles.label, { color: colors.text }]}>DNI:</Text>
-            <Text style={[styles.value, { color: colors.textSecondary }]}>12345678</Text>
-          </View>
-
-          <View style={styles.infoRow}>
-            <Text style={[styles.label, { color: colors.text }]}>Obra Social:</Text>
-            <Text style={[styles.value, { color: colors.textSecondary }]}>OSDE</Text>
-          </View>
-        </Card.Content>
-      </Card>
-
-      <Card style={[sharedStyles.card, { backgroundColor: colors.card }]}>
-        <Card.Content>
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>Resumen de Prácticas</Text>
-
-          <View style={styles.statsRow}>
-            <View style={styles.statItem}>
-              <Text style={[styles.statNumber, { color: colors.text }]}>3</Text>
-              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Total</Text>
-            </View>
-
-            <View style={styles.statItem}>
-              <Text style={[styles.statNumber, { color: colors.success }]}>1</Text>
-              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Completadas</Text>
-            </View>
-
-            <View style={styles.statItem}>
-              <Text style={[styles.statNumber, { color: colors.secondary }]}>1</Text>
-              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>Pendientes</Text>
-            </View>
-
-            <View style={styles.statItem}>
-              <Text style={[styles.statNumber, { color: colors.primary }]}>1</Text>
-              <Text style={[styles.statLabel, { color: colors.textSecondary }]}>En Progreso</Text>
-            </View>
+            <Text style={[styles.label, { color: colors.text }]}>Rol</Text>
+            <Text style={[styles.value, { color: colors.textSecondary }]}>Secretario</Text>
           </View>
         </Card.Content>
       </Card>
 
       <Button mode="contained" onPress={toggleTheme} style={sharedStyles.button}>
         {theme === 'light' ? '🌙 Modo oscuro' : '☀️ Modo claro'}
+      </Button>
+
+      <Button
+        mode="outlined"
+        icon="logout"
+        textColor={colors.error}
+        onPress={cerrarSesion}
+        style={[styles.logout, { borderColor: colors.error }]}
+      >
+        Cerrar sesión
       </Button>
     </ScreenWrapper>
   );
@@ -84,8 +87,9 @@ const styles = StyleSheet.create({
   name: {
     marginTop: 12,
     fontWeight: 'bold',
+    textAlign: 'center',
   },
-  dni: {
+  role: {
     marginTop: 4,
   },
   sectionTitle: {
@@ -99,25 +103,14 @@ const styles = StyleSheet.create({
   },
   label: {
     fontWeight: 'bold',
-    width: 100,
+    width: 110,
   },
   value: {
     flex: 1,
   },
-  statsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  statItem: {
-    alignItems: 'center',
-  },
-  statNumber: {
-    fontSize: 24,
-    fontWeight: 'bold',
-  },
-  statLabel: {
-    fontSize: 12,
-    marginTop: 4,
+  logout: {
+    marginTop: SPACING,
+    borderColor: 'transparent',
   },
 });
 

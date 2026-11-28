@@ -2,63 +2,63 @@
   "pacientes": [
     {
       "id": 1,
-      "dni": "35591534",
-      "nombre": "Juan Pérez",
-      "obraSocial": "OSDE"
+      "dni": "20000001",
+      "nombre": "Ana Ríos",
+      "obraSocial": "Cobertura Norte"
     },
     {
       "id": 2,
-      "dni": "32222333",
-      "nombre": "María González",
-      "obraSocial": "Swiss Medical"
+      "dni": "20000002",
+      "nombre": "Bruno Lago",
+      "obraSocial": "Salud del Valle"
     },
     {
       "id": 3,
-      "dni": "34333444",
-      "nombre": "Carlos Rodríguez",
-      "obraSocial": "Galeno"
+      "dni": "20000003",
+      "nombre": "Carla Nieto",
+      "obraSocial": "Mutual Andina"
     },
     {
       "id": 4,
-      "dni": "35444555",
-      "nombre": "Lucía Fernández",
-      "obraSocial": "Medifé"
+      "dni": "20000004",
+      "nombre": "Damián Paz",
+      "obraSocial": "Plan Litoral"
     },
     {
       "id": 5,
-      "dni": "36555666",
-      "nombre": "Martín López",
-      "obraSocial": "Accord Salud"
+      "dni": "20000005",
+      "nombre": "Elena Cruz",
+      "obraSocial": "Red Pampeana"
     },
     {
       "id": 6,
-      "dni": "37666777",
-      "nombre": "Sofía Martínez",
-      "obraSocial": "Sancor Salud"
+      "dni": "20000006",
+      "nombre": "Franco Vidal",
+      "obraSocial": "Cobertura Austral"
     },
     {
       "id": 7,
-      "dni": "38777888",
-      "nombre": "Diego Sánchez",
-      "obraSocial": "Hospital Italiano"
+      "dni": "20000007",
+      "nombre": "Gina Mora",
+      "obraSocial": "Mutual del Centro"
     },
     {
       "id": 8,
-      "dni": "39888999",
-      "nombre": "Valentina Romero",
-      "obraSocial": "Omint"
+      "dni": "20000008",
+      "nombre": "Hugo Leal",
+      "obraSocial": "Salud del Puerto"
     },
     {
       "id": 9,
-      "dni": "40999000",
-      "nombre": "Nicolás Torres",
-      "obraSocial": "Luis Pasteur"
+      "dni": "20000009",
+      "nombre": "Irene Sol",
+      "obraSocial": "Plan Sierras"
     },
     {
       "id": 10,
-      "dni": "42100111",
-      "nombre": "Camila Díaz",
-      "obraSocial": "Unión Personal"
+      "dni": "20000010",
+      "nombre": "Joaquín Bel",
+      "obraSocial": "Red del Lago"
     }
   ],
   "practicas": [
@@ -66,209 +66,231 @@
       "id": 1,
       "pacienteId": 1,
       "fecha": "2026-09-01",
-      "medico": "Dr. García",
+      "medico": "Dra. Alma Quiroga",
       "especialidad": "Cardiología",
-      "diagnostico": "Electrocardiograma de rutina",
-      "estado": "completada"
+      "diagnostico": "Ritmo sinusal",
+      "estado": "completada",
+      "practica": "Electrocardiograma de rutina"
     },
     {
       "id": 2,
       "pacienteId": 1,
       "fecha": "2026-09-20",
-      "medico": "Dra. López",
+      "medico": "Dr. Bruno Funes",
       "especialidad": "Análisis Clínicos",
-      "diagnostico": "Análisis de sangre completo",
-      "estado": "pendiente"
+      "diagnostico": "Control de laboratorio",
+      "estado": "pendiente",
+      "practica": "Análisis de sangre completo"
     },
     {
       "id": 3,
       "pacienteId": 2,
       "fecha": "2026-08-15",
-      "medico": "Dr. Martínez",
+      "medico": "Dra. Cora Ibáñez",
       "especialidad": "Radiología",
-      "diagnostico": "Radiografía de tórax",
-      "estado": "completada"
+      "diagnostico": "Tórax sin hallazgos",
+      "estado": "completada",
+      "practica": "Radiografía de tórax"
     },
     {
       "id": 4,
       "pacienteId": 2,
       "fecha": "2026-09-22",
-      "medico": "Dra. Fernández",
+      "medico": "Dr. Teo Ledesma",
       "especialidad": "Traumatología",
-      "diagnostico": "Control de rodilla",
-      "estado": "en_progreso"
+      "diagnostico": "Dolor de rodilla",
+      "estado": "en_progreso",
+      "practica": "Control de rodilla"
     },
     {
       "id": 5,
       "pacienteId": 3,
       "fecha": "2026-07-10",
-      "medico": "Dr. Ramírez",
+      "medico": "Dra. Vera Montes",
       "especialidad": "Oftalmología",
-      "diagnostico": "Control de agudeza visual",
-      "estado": "completada"
+      "diagnostico": "Agudeza visual conservada",
+      "estado": "completada",
+      "practica": "Control de agudeza visual"
     },
     {
       "id": 6,
       "pacienteId": 3,
       "fecha": "2026-09-28",
-      "medico": "Dra. Gómez",
+      "medico": "Dr. Nico Alderete",
       "especialidad": "Dermatología",
-      "diagnostico": "Control de lunares",
-      "estado": "pendiente"
+      "diagnostico": "Lunares en seguimiento",
+      "estado": "pendiente",
+      "practica": "Control de lunares"
     },
     {
       "id": 7,
       "pacienteId": 4,
       "fecha": "2026-08-03",
-      "medico": "Dr. Álvarez",
+      "medico": "Dra. Luz Pereyra",
       "especialidad": "Neurología",
-      "diagnostico": "Evaluación por migrañas",
-      "estado": "completada"
+      "diagnostico": "Migraña",
+      "estado": "completada",
+      "practica": "Evaluación por migrañas"
     },
     {
       "id": 8,
       "pacienteId": 4,
       "fecha": "2026-09-18",
-      "medico": "Dra. Suárez",
+      "medico": "Dr. Simón Arce",
       "especialidad": "Kinesiología",
-      "diagnostico": "Rehabilitación cervical",
-      "estado": "en_progreso"
+      "diagnostico": "Contractura cervical",
+      "estado": "en_progreso",
+      "practica": "Rehabilitación cervical"
     },
     {
       "id": 9,
       "pacienteId": 5,
       "fecha": "2026-06-25",
-      "medico": "Dr. Castro",
+      "medico": "Dra. Rita Benítez",
       "especialidad": "Gastroenterología",
-      "diagnostico": "Ecografía abdominal",
-      "estado": "completada"
+      "diagnostico": "Abdomen sin hallazgos",
+      "estado": "completada",
+      "practica": "Ecografía abdominal"
     },
     {
       "id": 10,
       "pacienteId": 5,
       "fecha": "2026-10-02",
-      "medico": "Dra. Molina",
+      "medico": "Dr. Gael Ponce",
       "especialidad": "Nutrición",
-      "diagnostico": "Evaluación nutricional",
-      "estado": "pendiente"
+      "diagnostico": "Plan alimentario",
+      "estado": "pendiente",
+      "practica": "Evaluación nutricional"
     },
     {
       "id": 11,
       "pacienteId": 6,
       "fecha": "2026-08-30",
-      "medico": "Dr. Herrera",
+      "medico": "Dra. Alma Quiroga",
       "especialidad": "Neumonología",
-      "diagnostico": "Espirometría",
-      "estado": "completada"
+      "diagnostico": "Función respiratoria conservada",
+      "estado": "completada",
+      "practica": "Espirometría"
     },
     {
       "id": 12,
       "pacienteId": 6,
       "fecha": "2026-09-26",
-      "medico": "Dra. Ruiz",
+      "medico": "Dr. Bruno Funes",
       "especialidad": "Alergología",
-      "diagnostico": "Prueba de alergia",
-      "estado": "en_progreso"
+      "diagnostico": "Sensibilización en estudio",
+      "estado": "en_progreso",
+      "practica": "Prueba de alergia"
     },
     {
       "id": 13,
       "pacienteId": 7,
       "fecha": "2026-08-10",
-      "medico": "Dr. Torres",
+      "medico": "Dra. Cora Ibáñez",
       "especialidad": "Endocrinología",
-      "diagnostico": "Control hormonal",
-      "estado": "completada"
+      "diagnostico": "Perfil hormonal en seguimiento",
+      "estado": "completada",
+      "practica": "Control hormonal"
     },
     {
       "id": 14,
       "pacienteId": 7,
       "fecha": "2026-09-24",
-      "medico": "Dra. Vargas",
+      "medico": "Dr. Teo Ledesma",
       "especialidad": "Cardiología",
-      "diagnostico": "Electrocardiograma de rutina",
-      "estado": "pendiente"
+      "diagnostico": "Ritmo sinusal",
+      "estado": "pendiente",
+      "practica": "Electrocardiograma de rutina"
     },
     {
       "id": 15,
       "pacienteId": 8,
       "fecha": "2026-08-11",
-      "medico": "Dr. Méndez",
+      "medico": "Dra. Vera Montes",
       "especialidad": "Otorrinolaringología",
-      "diagnostico": "Audiometría",
-      "estado": "completada"
+      "diagnostico": "Audición conservada",
+      "estado": "completada",
+      "practica": "Audiometría"
     },
     {
       "id": 16,
       "pacienteId": 8,
       "fecha": "2026-09-29",
-      "medico": "Dra. Silva",
+      "medico": "Dr. Nico Alderete",
       "especialidad": "Fonoaudiología",
-      "diagnostico": "Evaluación auditiva",
-      "estado": "en_progreso"
+      "diagnostico": "Evaluación en curso",
+      "estado": "en_progreso",
+      "practica": "Evaluación auditiva"
     },
     {
       "id": 17,
       "pacienteId": 9,
       "fecha": "2026-07-28",
-      "medico": "Dr. Acosta",
+      "medico": "Dra. Luz Pereyra",
       "especialidad": "Hematología",
-      "diagnostico": "Hemograma completo",
-      "estado": "completada"
+      "diagnostico": "Hemograma dentro de parámetros",
+      "estado": "completada",
+      "practica": "Hemograma completo"
     },
     {
       "id": 18,
       "pacienteId": 9,
       "fecha": "2026-10-08",
-      "medico": "Dra. Navarro",
+      "medico": "Dr. Simón Arce",
       "especialidad": "Reumatología",
-      "diagnostico": "Evaluación articular",
-      "estado": "pendiente"
+      "diagnostico": "Dolor articular",
+      "estado": "pendiente",
+      "practica": "Evaluación articular"
     },
     {
       "id": 19,
       "pacienteId": 10,
       "fecha": "2026-08-21",
-      "medico": "Dr. Peralta",
+      "medico": "Dra. Rita Benítez",
       "especialidad": "Ginecología",
-      "diagnostico": "Control ginecológico",
-      "estado": "completada"
+      "diagnostico": "Control sin hallazgos",
+      "estado": "completada",
+      "practica": "Control ginecológico"
     },
     {
       "id": 20,
       "pacienteId": 10,
       "fecha": "2026-09-30",
-      "medico": "Dra. Ortiz",
+      "medico": "Dr. Gael Ponce",
       "especialidad": "Ecografía",
-      "diagnostico": "Ecografía abdominal",
-      "estado": "en_progreso"
+      "diagnostico": "Abdomen sin hallazgos",
+      "estado": "en_progreso",
+      "practica": "Ecografía abdominal"
     },
     {
       "pacienteId": 5,
       "fecha": "2026-09-28",
-      "medico": "garcia",
+      "medico": "Dra. Alma Quiroga",
       "especialidad": "cardiologo",
-      "diagnostico": "electrograma",
+      "diagnostico": "Estudio en curso",
       "estado": "en_progreso",
-      "id": 21
+      "id": 21,
+      "practica": "electrograma"
     },
     {
       "pacienteId": 1,
       "fecha": "2026-10-11",
-      "medico": "garcia",
+      "medico": "Dr. Bruno Funes",
       "especialidad": "cardiologo",
-      "diagnostico": "epoc",
+      "diagnostico": "EPOC",
       "estado": "pendiente",
-      "id": 22
+      "id": 22,
+      "practica": "epoc"
     },
     {
       "pacienteId": 1,
       "fecha": "2026-10-16",
-      "medico": "Garcia",
+      "medico": "Dra. Cora Ibáñez",
       "especialidad": "cardiologia",
-      "diagnostico": "electro",
+      "diagnostico": "Estudio pendiente",
       "estado": "pendiente",
-      "foto": "file:///data/user/0/host.exp.exponent/cache/ExperienceData/%2540anonymous%252Fmeditrack-8f3342b6-8ca8-45a7-bce9-01af94310561/Camera/53853432-11e2-417a-bd8b-284accb33275.jpg",
-      "id": 23
+      "id": 23,
+      "practica": "electro"
     }
   ]
 }

@@ -17,7 +17,7 @@ type HomeNavigation = NativeStackNavigationProp<HomeStackParamList, 'Home'>;
 function getEstadoColor(estado: PracticaMedica['estado'], colors: Colors) {
   switch (estado) {
     case 'completada':
-      return colors.success;
+      return colors.primaryDark;
     case 'pendiente':
       return colors.secondary;
     case 'en_progreso':
@@ -47,13 +47,15 @@ function PracticaCard({ practica }: PracticaCardProps) {
     >
       <Card.Content>
         <View style={styles.header}>
-          <Text style={[styles.title, { color: colors.text }]}>{practica.especialidad}</Text>
+          <Text style={[styles.title, { color: colors.text }]}>
+            {practica.practica || practica.especialidad}
+          </Text>
           <Badge style={[styles.badge, { backgroundColor: getEstadoColor(practica.estado, colors) }]}>
             {getEstadoLabel(practica.estado)}
           </Badge>
         </View>
         <Text variant="bodyMedium" style={[styles.doctor, { color: colors.textSecondary }]}>
-          {practica.medico}
+          {practica.medico} · {practica.especialidad}
         </Text>
         <Text variant="bodySmall" style={[styles.detail, { color: colors.textSecondary }]}>
           {practica.diagnostico}

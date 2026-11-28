@@ -10,7 +10,7 @@ import ScreenWrapper from '../components/ScreenWrapper';
 function getEstadoColor(estado: string, colors: Colors) {
   switch (estado) {
     case 'completada':
-      return colors.success;
+      return colors.primaryDark;
     case 'pendiente':
       return colors.secondary;
     case 'en_progreso':
@@ -55,6 +55,13 @@ function DetailsScreen({ route, navigation }: DetailsScreenProps) {
                 >
                   {getEstadoLabel(practica.estado)}
                 </Badge>
+              </View>
+
+              <View style={styles.infoRow}>
+                <Text style={[styles.label, { color: colors.text }]}>Práctica:</Text>
+                <Text style={[styles.value, { color: colors.textSecondary }]}>
+                  {practica.practica || 'Sin dato'}
+                </Text>
               </View>
 
               <View style={styles.infoRow}>

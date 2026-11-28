@@ -1,7 +1,6 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
-import { Button, FAB, Text } from 'react-native-paper';
+import { FAB, Text } from 'react-native-paper';
 import { HomeScreenProps } from '../types/navigation';
 import sharedStyles from '../styles/sharedStyles';
 import ScreenWrapper from '../components/ScreenWrapper';
@@ -9,17 +8,13 @@ import PacienteDniCard from '../components/PacienteDniCard';
 import PracticaCard from '../components/PracticaCard';
 import { useTheme } from '../context/ThemeContext';
 import usePracticas from '../hooks/usePracticas';
+import { useExigirSecretario } from '../hooks/useExigirSecretario';
 
 function HomeScreen({ navigation, route }: HomeScreenProps) {
   const { colors } = useTheme();
   const { paciente } = route.params;
-  const { practicas, loading, error, getPracticas } = usePracticas(paciente.id);
-
-  useFocusEffect(
-    useCallback(() => {
-      getPracticas();
-    }, [getPracticas])
-  );
+  useExigirSecretario();
+  const { practicas, loading, error, offline } = usePracticas(paciente.id);
 
   const renderContent = () => {
     if (loading && practicas.length === 0) {
@@ -34,9 +29,6 @@ function HomeScreen({ navigation, route }: HomeScreenProps) {
       return (
         <View style={styles.centered}>
           <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text>
-          <Button mode="outlined" onPress={getPracticas}>
-            Reintentar
-          </Button>
         </View>
       );
     }
@@ -48,8 +40,13 @@ function HomeScreen({ navigation, route }: HomeScreenProps) {
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => <PracticaCard practica={item} />}
         contentContainerStyle={styles.listContent}
-        refreshing={loading}
-        onRefresh={getPracticas}
+        ListHeaderComponent={
+          offline ? (
+            <Text style={[styles.errorText, { color: colors.error }]}>
+              Sin conexión con Firebase. Las prácticas no se están confirmando en la nube.
+            </Text>
+          ) : null
+        }
         ListEmptyComponent={
           <Text style={[styles.emptyText, { color: colors.textSecondary }]}>
             No hay prácticas registradas

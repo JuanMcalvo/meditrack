@@ -6,6 +6,7 @@ export interface PracticaMedica {
   fecha: string;
   medico: string;
   especialidad: string;
+  practica: string;
   diagnostico: string;
   estado: 'pendiente' | 'completada' | 'en_progreso';
   pacienteId: number;
@@ -13,10 +14,16 @@ export interface PracticaMedica {
 }
 
 export type HomeStackParamList = {
+  Secretario: undefined;
   BuscarPaciente: undefined;
   Home: { paciente: Paciente };
   AgregarPractica: { pacienteId: number };
   Details: { practica: PracticaMedica };
+};
+
+export type DrawerParamList = {
+  Inicio: undefined;
+  Acerca: undefined;
 };
 
 export type TabParamList = {
@@ -31,19 +38,10 @@ export type Paciente = {
   obraSocial: string;
 };
 
-export type Receta = {
-  id: number;
-  nombre_comercial: string;
-  monodroga: string;
-  cantidad: number;
-  dosis: number;
-  frecuencia: number;
-};
-
+export type SecretarioScreenProps = NativeStackScreenProps<HomeStackParamList, 'Secretario'>;
 export type BuscarPacienteScreenProps = NativeStackScreenProps<HomeStackParamList, 'BuscarPaciente'>;
 export type HomeScreenProps = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 export type AgregarPracticaScreenProps = NativeStackScreenProps<HomeStackParamList, 'AgregarPractica'>;
 export type DetailsScreenProps = NativeStackScreenProps<HomeStackParamList, 'Details'>;
 export type NuevaPractica = Omit<PracticaMedica, 'id'>;
-export type NuevaReceta = Omit<Receta, 'id'>;
 export type TabScreenProps<T extends keyof TabParamList> = BottomTabScreenProps<TabParamList, T>;

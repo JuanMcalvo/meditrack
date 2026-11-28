@@ -12,7 +12,8 @@ import {
 import { useTheme } from '../context/ThemeContext';
 import sharedStyles, { RADIUS, SPACING } from '../styles/sharedStyles';
 import ScreenWrapper from '../components/ScreenWrapper';
-import { PRACTICAS_URL } from '../constants/api';
+import { addDoc, collection } from 'firebase/firestore';
+import { db } from '../../config/firebase';
 import useCamara from '../hooks/useCamara';
 
 function AgregarPracticaScreen({
@@ -23,6 +24,7 @@ function AgregarPracticaScreen({
   const { pacienteId } = route.params;
   const [medico, setMedico] = useState('');
   const [especialidad, setEspecialidad] = useState('');
+  const [practicaRealizada, setPracticaRealizada] = useState('');
   const [diagnostico, setDiagnostico] = useState('');
   const [estado, setEstado] = useState<PracticaMedica['estado']>('pendiente');
   const [saving, setSaving] = useState(false);
@@ -48,6 +50,7 @@ function AgregarPracticaScreen({
       fecha: new Date().toISOString().split('T')[0],
       medico: medico.trim(),
       especialidad: especialidad.trim(),
+      practica: practicaRealizada.trim(),
       diagnostico: diagnostico.trim(),
       estado,
       ...(fotoUri ? { foto: fotoUri } : {}),
@@ -57,17 +60,14 @@ function AgregarPracticaScreen({
       setSaving(true);
       setError(null);
 
-      const response = await fetch(PRACTICAS_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(nuevaPractica),
-      });
-
-      if (!response.ok) {
-        throw new Error('Error al guardar la práctica');
+      if (!db) {
+        throw new Error('Falta configurar Firebase: completá el archivo .env');
       }
+
+      await addDoc(collection(db, 'practicas'), {
+        ...nuevaPractica,
+        id: Date.now(),
+      });
 
       navigation.goBack();
     } catch (error) {
@@ -80,7 +80,8 @@ function AgregarPracticaScreen({
     }
   };
 
-  const isFormValid = medico.trim() && especialidad.trim() && diagnostico.trim();
+  const isFormValid =
+    medico.trim() && especialidad.trim() && practicaRealizada.trim() && diagnostico.trim();
   const permisoDenegado = permission?.status === 'denied';
 
   if (camaraAbierta && permission?.granted) {
@@ -112,7 +113,7 @@ function AgregarPracticaScreen({
         onChangeText={setMedico}
         mode="outlined"
         style={sharedStyles.input}
-        placeholder="Ej: Dr. García"
+        placeholder="Ej: Dra. Alma Quiroga"
       />
 
       <TextInput
@@ -125,12 +126,21 @@ function AgregarPracticaScreen({
       />
 
       <TextInput
+        label="Práctica"
+        value={practicaRealizada}
+        onChangeText={setPracticaRealizada}
+        mode="outlined"
+        style={sharedStyles.input}
+        placeholder="Ej: Electrocardiograma"
+      />
+
+      <TextInput
         label="Diagnóstico"
         value={diagnostico}
         onChangeText={setDiagnostico}
         mode="outlined"
         style={sharedStyles.input}
-        placeholder="Ej: Electrocardiograma de rutina"
+        placeholder="Ej: I20.9 Angina de pecho, no especificada"
       />
 
       <SegmentedButtons

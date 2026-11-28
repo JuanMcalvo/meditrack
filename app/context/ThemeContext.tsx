@@ -4,9 +4,9 @@ import React, {
   useCallback,
   useContext,
   useMemo,
-  useState,
 } from 'react';
 import { Colors, darkColors, lightColors, ThemeMode } from '../constants/theme';
+import { useStoredState } from '../hooks/useStoredState';
 
 interface ThemeContextType {
   theme: ThemeMode;
@@ -17,7 +17,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<ThemeMode>('light');
+  const [theme, setTheme, isReady] = useStoredState<ThemeMode>('@meditrack:theme', 'light');
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
@@ -31,6 +31,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }),
     [theme, toggleTheme]
   );
+
+  if (!isReady) return null;
 
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

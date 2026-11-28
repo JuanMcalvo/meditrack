@@ -4,6 +4,7 @@ import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Button, Card, Text } from 'react-native-paper';
 import { HomeStackParamList } from '../types/navigation';
+import { usePaciente } from '../context/PacienteContext';
 import { useTheme } from '../context/ThemeContext';
 import { SPACING } from '../styles/sharedStyles';
 
@@ -12,6 +13,7 @@ type HomeNavigation = NativeStackNavigationProp<HomeStackParamList, 'Home'>;
 
 function PacienteDniCard() {
   const { theme, colors, toggleTheme } = useTheme();
+  const { setPaciente } = usePaciente();
   const route = useRoute<HomeRoute>();
   const navigation = useNavigation<HomeNavigation>();
   const { paciente } = route.params;
@@ -38,11 +40,16 @@ function PacienteDniCard() {
         <Text style={[styles.patientInfo, { color: colors.onPrimary }]}>{paciente.nombre}</Text>
         <Text style={[styles.patientInfo, { color: colors.onPrimary }]}>{paciente.obraSocial}</Text>
         <Button
-          mode="text"
-          textColor={colors.onPrimary}
-          compact
-          onPress={() => navigation.replace('BuscarPaciente')}
+          mode="contained"
+          icon="account-switch"
+          buttonColor={colors.onPrimary}
+          textColor={colors.primary}
+          onPress={() => {
+            setPaciente(null);
+            navigation.replace('BuscarPaciente');
+          }}
           style={styles.button}
+          contentStyle={styles.buttonContent}
         >
           Cambiar paciente
         </Button>
@@ -71,8 +78,11 @@ const styles = StyleSheet.create({
   },
   button: {
     alignSelf: 'flex-start',
-    marginTop: 4,
-    marginLeft: -8,
+    marginTop: SPACING,
+    borderRadius: 8,
+  },
+  buttonContent: {
+    paddingHorizontal: 4,
   },
 });
 
